@@ -42,8 +42,8 @@ pub struct CacheKey {
 impl CacheKey {
     pub fn new(key: String, filter: Filter) -> Self {
         CacheKey {
-            key: key,
-            filter: filter,
+            key,
+            filter,
         }
     }
 }
@@ -62,7 +62,6 @@ impl DayEleven {
             let node = parts[0].trim().to_string();
             let children: Vec<String> = if parts.len() > 1 {
                 parts[1]
-                    .trim()
                     .split_whitespace()
                     .map(|s| s.to_string())
                     .collect()
@@ -92,10 +91,8 @@ impl DayEleven {
                     0
                 };
             }
-        } else {
-            if key == "out" {
-                return 1;
-            }
+        } else if key == "out" {
+            return 1;
         }
 
         let cache_key = CacheKey::new(key.to_string(), filter_state);

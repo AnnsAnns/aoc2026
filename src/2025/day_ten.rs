@@ -43,11 +43,11 @@ impl DayTen {
                 .buttons
                 .iter()
                 .map(|btn| {
-                    let btn_vars = btn
+                    
+                    btn
                         .iter()
                         .map(|&val| z3::ast::Int::new_const(format!("btn_{}_{}", sum, val)))
-                        .collect::<Vec<z3::ast::Int>>();
-                    btn_vars
+                        .collect::<Vec<z3::ast::Int>>()
                 })
                 .collect::<Vec<Vec<z3::ast::Int>>>();
             for (i, target_val) in input.target.iter().enumerate() {
@@ -55,7 +55,7 @@ impl DayTen {
                     .iter()
                     .map(|btn_vars| btn_vars[i].clone())
                     .fold(z3::ast::Int::from_i64(0), |acc, x| acc + x)
-                    .eq(&z3::ast::Int::from_i64(*target_val as i64));
+                    .eq(z3::ast::Int::from_i64(*target_val as i64));
                 solver.assert(&sum_expr);
             }
             if solver.check() == z3::SatResult::Sat {
