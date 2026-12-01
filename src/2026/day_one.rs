@@ -1,6 +1,6 @@
 use std::{collections::HashMap, hash::Hash};
 
-pub fn run(input: &str) -> usize {
+pub fn run(input: &str, part_one: bool) -> usize {
     let mut inputs: HashMap<usize, usize> = HashMap::new();
 
     for line in input.lines() {
@@ -14,7 +14,11 @@ pub fn run(input: &str) -> usize {
 
     // get Vec of (key, count) pairs, sort by value
     let mut sorted_inputs: Vec<(usize, usize)> = inputs.into_iter().collect();
-    sorted_inputs.sort_by(|a, b| b.1.cmp(&a.1));
+    if part_one {
+        sorted_inputs.sort_by(|a, b| b.1.cmp(&a.1));
+    } else {
+        sorted_inputs.sort_by(|a, b| a.1.cmp(&b.1));
+    }
 
     sorted_inputs[0].0 * sorted_inputs[1].0 * sorted_inputs[2].0
 }
@@ -46,11 +50,18 @@ mod tests {
 76
 ";
 
-    const TEST_OUTPUT: usize = 186276;
+    const TEST_OUTPUT_A: usize = 186276;
+    const TEST_OUTPUT_B: usize = 193050;
 
     #[test]
-    fn test_run() {
-        let result = run(TEST_INPUT);
-        assert_eq!(result, TEST_OUTPUT);
+    fn test_run_a() {
+        let result = run(TEST_INPUT, true);
+        assert_eq!(result, TEST_OUTPUT_A);
+    }
+
+    #[test]
+    fn test_run_b() {
+        let result = run(TEST_INPUT, false);
+        assert_eq!(result, TEST_OUTPUT_B);
     }
 }

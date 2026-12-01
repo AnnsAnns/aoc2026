@@ -6,7 +6,8 @@ pub fn run(day: u8) {
     match day {
         1 => {
             let input = utils::file_to_string("./inputs/2026/day_one.txt");
-            println!("Day 1: {}", day_one::run(input.as_str()));
+            println!("Day 1 A: {}", day_one::run(input.as_str(), true));
+            println!("Day 1 B: {}", day_one::run(input.as_str(), false));
         }
         2 => {
             // Implementation for day 2
