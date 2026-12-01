@@ -1,7 +1,12 @@
+use crate::utils;
+
+pub mod day_one;
+
 pub fn run(day: u8) {
     match day {
         1 => {
-            // Implementation for day 1
+            let input = utils::file_to_string("./inputs/2026/day_one.txt");
+            println!("Day 1: {}", day_one::run(input.as_str()));
         }
         2 => {
             // Implementation for day 2
