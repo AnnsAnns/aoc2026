@@ -1,6 +1,7 @@
 use crate::utils;
 
 pub mod day_one;
+pub mod day_two;
 
 pub fn run(day: u8) {
     match day {
