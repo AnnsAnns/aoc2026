@@ -1,4 +1,4 @@
-use std::{collections::HashMap, hash::Hash, println};
+use std::{collections::HashMap, hash::Hash};
 
 #[derive(Copy, Clone, Eq, Hash, PartialEq, Debug)]
 pub enum Position {

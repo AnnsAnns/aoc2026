@@ -1,4 +1,4 @@
-use std::{collections::HashMap, hash::Hash};
+use std::collections::HashMap;
 
 pub fn run(input: &str, part_one: bool) -> usize {
     let mut inputs: HashMap<usize, usize> = HashMap::new();
