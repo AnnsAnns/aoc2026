@@ -13,6 +13,7 @@ pub fn run(day: u8) {
         2 => {
             let input = utils::file_to_string("./inputs/2026/day_two.txt");
             println!("Day 2 A: {}", day_two::run(input.as_str(), true));
+            println!("Day 2 B: {}", day_two::run(input.as_str(), false));
         }
         3 => {
             // Implementation for day 3
