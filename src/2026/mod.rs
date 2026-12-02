@@ -1,4 +1,4 @@
-use crate::utils;
+use crate::utils::{self, Timer};
 
 pub mod day_one;
 pub mod day_two;
@@ -12,8 +12,16 @@ pub fn run(day: u8) {
         }
         2 => {
             let input = utils::file_to_string("./inputs/2026/day_two.txt");
-            println!("Day 2 A: {}", day_two::run(input.as_str(), true));
-            println!("Day 2 B: {}", day_two::run(input.as_str(), false));
+
+            let timer = Timer::start();
+            let a_solution = day_two::run(input.as_str(), true);
+            timer.finish_and_print("Day 2");
+            println!("Day 2 A: {}", a_solution);
+
+            let timer = Timer::start();
+            let b_solution = day_two::run(input.as_str(), false);
+            timer.finish_and_print("Day 2");
+            println!("Day 2 B: {}", b_solution);
         }
         3 => {
             // Implementation for day 3
