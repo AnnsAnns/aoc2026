@@ -1,6 +1,7 @@
 use crate::utils::{self, Timer};
 
 pub mod day_one;
+pub mod day_three;
 pub mod day_two;
 
 pub fn run(day: u8) {
@@ -24,7 +25,12 @@ pub fn run(day: u8) {
             println!("Day 2 B: {}", b_solution);
         }
         3 => {
-            // Implementation for day 3
+            let input = utils::file_to_string("./inputs/2026/day_three.txt");
+
+            let timer = Timer::start();
+            let a_solution = day_three::run(input.as_str(), true);
+            timer.finish_and_print("Day 3");
+            println!("Day 3 A: {}", a_solution);
         }
         4 => {
             // Implementation for day 4
