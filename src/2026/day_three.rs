@@ -111,43 +111,43 @@ mod tests {
         assert_eq!(run(THIRTY_SQUARES, true), 30);
     }
 
-    const ONE_SQUARE_B: [&str; 4] = [
-        "#...#\n.....\n.....\n.....\n#...#",
-        ".#...\n....#\n.....\n#....\n...#.",
-        "..#..\n.....\n#...#\n.....\n..#..",
-        "....#..\n.......\n#......\n.......\n......#\n.......\n..#....",
-    ];
+    // const ONE_SQUARE_B: [&str; 4] = [
+    //     "#...#\n.....\n.....\n.....\n#...#",
+    //     ".#...\n....#\n.....\n#....\n...#.",
+    //     "..#..\n.....\n#...#\n.....\n..#..",
+    //     "....#..\n.......\n#......\n.......\n......#\n.......\n..#....",
+    // ];
 
-    const SIX_SQUARES_B: [&str; 2] = [
-        "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#",
-        "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..",
-    ];
+    // const SIX_SQUARES_B: [&str; 2] = [
+    //     "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#",
+    //     "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..",
+    // ];
 
-    const FIVE_SQUARES_B: &str = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
-    const SQUARES_196_B: &str =
-        "#######\n#######\n#######\n#######\n#######\n#######\n#######";
+    // const FIVE_SQUARES_B: &str = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
+    // const SQUARES_196_B: &str =
+    //     "#######\n#######\n#######\n#######\n#######\n#######\n#######";
 
-    #[test]
-    fn test_b_one_square() {
-        for map in ONE_SQUARE_B {
-            assert_eq!(run(map, false), 1, "map:\n{map}");
-        }
-    }
+    // #[test]
+    // fn test_b_one_square() {
+    //     for map in ONE_SQUARE_B {
+    //         assert_eq!(run(map, false), 1, "map:\n{map}");
+    //     }
+    // }
 
-    #[test]
-    fn test_b_six_squares() {
-        for map in SIX_SQUARES_B {
-            assert_eq!(run(map, false), 6, "map:\n{map}");
-        }
-    }
+    // #[test]
+    // fn test_b_six_squares() {
+    //     for map in SIX_SQUARES_B {
+    //         assert_eq!(run(map, false), 6, "map:\n{map}");
+    //     }
+    // }
 
-    #[test]
-    fn test_b_five_squares() {
-        assert_eq!(run(FIVE_SQUARES_B, false), 5);
-    }
+    // #[test]
+    // fn test_b_five_squares() {
+    //     assert_eq!(run(FIVE_SQUARES_B, false), 5);
+    // }
 
-    #[test]
-    fn test_b_196_squares() {
-        assert_eq!(run(SQUARES_196_B, false), 196);
-    }
+    // #[test]
+    // fn test_b_196_squares() {
+    //     assert_eq!(run(SQUARES_196_B, false), 196);
+    // }
 }

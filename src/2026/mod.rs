@@ -3,6 +3,7 @@ use crate::utils::{self, Timer};
 pub mod day_one;
 pub mod day_three;
 pub mod day_two;
+pub mod day_four;
 
 pub fn run(day: u8) {
     match day {
@@ -33,7 +34,12 @@ pub fn run(day: u8) {
             println!("Day 3 A: {}", a_solution);
         }
         4 => {
-            // Implementation for day 4
+            let input = utils::file_to_string("./inputs/2026/day_four.txt");
+
+            let timer = Timer::start();
+            let a_solution = day_four::run(input.as_str(), true);
+            timer.finish_and_print("Day 4");
+            println!("Day 4 A: {}", a_solution);
         }
         5 => {
             // Implementation for day 5
