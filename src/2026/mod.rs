@@ -37,9 +37,15 @@ pub fn run(day: u8) {
             let input = utils::file_to_string("./inputs/2026/day_four.txt");
 
             let timer = Timer::start();
-            let a_solution = day_four::run(input.as_str(), true);
+            let a_solution = day_four::run(input.as_str());
             timer.finish_and_print("Day 4");
             println!("Day 4 A: {}", a_solution);
+
+            let input = utils::the_newline_removeificator(&input);
+            let timer = Timer::start();
+            let b_solution = day_four::run(input.as_str());
+            timer.finish_and_print("Day 4");
+            println!("Day 4 B: {}", b_solution);
         }
         5 => {
             // Implementation for day 5

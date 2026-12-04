@@ -27,7 +27,7 @@ impl Instructions {
     }
 }
 
-pub fn run_a(input: &str) -> usize {
+pub fn run(input: &str) -> usize {
     let mut total = 0;
 
     for line in input.lines() {
@@ -69,14 +69,6 @@ pub fn run_a(input: &str) -> usize {
     total
 }
 
-pub fn run_b(input: &str) -> usize {
-    0
-}
-
-pub fn run(input: &str, part_one: bool) -> usize {
-    if part_one { run_a(input) } else { run_b(input) }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -101,35 +93,40 @@ o??v???y
 
     #[test]
     fn test_example_total() {
-        assert_eq!(run(EXAMPLE_INPUT, true), EXAMPLE_OUTPUT);
+        assert_eq!(run(EXAMPLE_INPUT), EXAMPLE_OUTPUT);
     }
 
     #[test]
     fn test_each_barcode() {
         for (barcode, expected) in BARCODES {
-            assert_eq!(run(barcode, true), expected, "barcode: {barcode}");
+            assert_eq!(run(barcode), expected, "barcode: {barcode}");
         }
     }
 
     #[test]
     fn test_fully_illegible_barcode() {
         for barcode in ["?", "??", "??????"] {
-            assert_eq!(run(barcode, true), 1, "barcode: {barcode}");
+            assert_eq!(run(barcode), 1, "barcode: {barcode}");
         }
     }
 
     #[test]
     fn test_single_repeating_instruction() {
-        assert_eq!(run("rrrrrr", true), 1);
-        assert_eq!(run("roygbvroygbv", true), 6);
+        assert_eq!(run("rrrrrr"), 1);
+        assert_eq!(run("roygbvroygbv"), 6);
     }
 
     #[test]
     fn test_conflict_reaches_across_unknowns() {
         // Known colors three positions apart rule out periods 1 and 3, but not 2.
-        assert_eq!(run("??b??v??", true), 2);
+        assert_eq!(run("??b??v??"), 2);
 
         // r at 0 and g at 4 conflict at distance 4, so periods 1 and 2 fail.
-        assert_eq!(run("r???g?", true), 3);
+        assert_eq!(run("r???g?"), 3);
+    }
+
+    #[test]
+    fn long_line() {
+        assert_eq!(run("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"), 16)
     }
 }

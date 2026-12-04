@@ -65,6 +65,11 @@ pub trait BinaryTreeDisplay {
     }
 }
 
+/// Remove all newline characters from a string to have a singular line of non-whitespace characters.
+pub fn the_newline_removeificator(input: &str) -> String {
+    input.chars().filter(|&c| c != '\n').collect()
+}
+
 pub struct Timer {
     start_time: std::time::Instant,
 }
